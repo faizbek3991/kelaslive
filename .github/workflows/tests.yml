@@ -1,0 +1,38 @@
+name: ujian
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  django:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sediakan Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Pasang dependencies
+        run: pip install -r requirements.txt
+
+      - name: Semak konfigurasi Django
+        run: python manage.py check
+
+      - name: Jalankan ujian
+        run: python manage.py test kelas -v 2
+
+      - name: Pastikan seed boleh dijalankan pada DB kosong
+        run: |
+          rm -f db.sqlite3
+          python manage.py migrate --noinput
+          python manage.py seed
