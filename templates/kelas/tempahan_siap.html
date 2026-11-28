@@ -1,0 +1,30 @@
+{% extends "kelas/base.html" %}
+
+{% block kandungan %}
+<section class="seksyen" style="background:var(--latar-2)">
+  <div class="wrap">
+    <div class="resit-kad">
+      <div class="berjaya-ikon">✓</div>
+      <h1 style="font-size:26px">Tempahan disahkan</h1>
+      <p class="mini">Rujukan <code style="background:#eef0ff;padding:2px 8px;border-radius:6px;font-weight:800;color:#5B5BF7">{{ t.rujukan }}</code></p>
+
+      <dl class="resit" style="margin-top:20px">
+        <div><dt>Nama</dt><dd>{{ t.nama }}</dd></div>
+        <div><dt>E-mel</dt><dd>{{ t.emel }}</dd></div>
+        <div><dt>Kelas</dt><dd>{{ t.sesi.kursus.tajuk }}</dd></div>
+        <div><dt>Batch</dt><dd>{{ t.sesi.kod }}</dd></div>
+        <div><dt>Tarikh</dt><dd>{{ t.sesi.tarikh_ringkas }} · {{ t.sesi.mula|time:"H:i" }}–{{ t.sesi.tamat|time:"H:i" }}</dd></div>
+        <div><dt>Platform</dt><dd>{{ t.sesi.platform }}</dd></div>
+        <div><dt>Jumlah</dt><dd><strong>RM{{ t.jumlah|floatformat:2 }}</strong></dd></div>
+        <div><dt>Status</dt><dd><span class="pill pill-hijau">Sah</span></dd></div>
+      </dl>
+
+      <p class="berjaya-kecil" style="margin-top:16px">Pautan pembayaran FPX/kad dan pautan Zoom dihantar ke e-mel anda. Simpan rujukan ini untuk sebarang pertanyaan.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px">
+        <a class="btn btn-utama" href="/#kursus">Tempah kelas lain</a>
+        <a class="btn btn-garis" href="https://wa.me/{{ WHATSAPP }}?text=Hai%2C%20saya%20dah%20tempah%20{{ t.rujukan }}" rel="noopener">WhatsApp kami</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

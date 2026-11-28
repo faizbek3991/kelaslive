@@ -1,0 +1,74 @@
+{% extends "kelas/base.html" %}
+
+{% block kandungan %}
+<section class="kepala-halaman">
+  <div class="wrap">
+    <nav class="rotik" aria-label="Jejak navigasi"><a href="/">Utama</a> <span>/</span> <span>Jadual Kelas</span></nav>
+    <h1>Jadual kelas live akan datang</h1>
+    <p>Semua tarikh, harga dan baki tempat dalam satu halaman. Dikemas kini {{ hari_ini|date:"d F Y" }}, waktu Malaysia (GMT+8).</p>
+  </div>
+</section>
+
+<section class="seksyen">
+  <div class="wrap">
+    <form class="carian" method="get" action="/jadual/" style="margin-bottom:26px">
+      <input type="search" name="q" value="{{ q }}" placeholder="Cari nama kelas atau kod batch…" aria-label="Cari kelas">
+      <select name="level" aria-label="Tahap">
+        <option value="">Semua tahap</option>
+        {% for l in level_list %}<option value="{{ l }}" {% if l == level %}selected{% endif %}>{{ l }}</option>{% endfor %}
+      </select>
+      <button class="btn btn-utama btn-kecil" type="submit">Tapis</button>
+      {% if q or level %}<a class="btn btn-garis btn-kecil" href="/jadual/">Set semula</a>{% endif %}
+    </form>
+
+    <p class="mini" style="margin-bottom:14px">{{ sesi_list|length }} batch dijumpai{% if q %} untuk “{{ q }}”{% endif %}.</p>
+
+    <div class="jadual-sesi">
+      {% for s in sesi_list %}
+      <article class="baris-sesi" id="sesi-{{ s.id }}">
+        <div class="baris-tarikh">
+          <span class="baris-hari">{{ s.mula|date:"d" }}</span>
+          <span class="baris-bulan">{{ s.mula|date:"M" }}</span>
+        </div>
+        <div class="baris-info">
+          <h3><a href="{{ s.kursus.get_absolute_url }}#sesi-{{ s.id }}">{{ s.kursus.tajuk }}</a></h3>
+          <p>{{ s.mula|time:"H:i" }}–{{ s.tamat|time:"H:i" }} · {{ s.platform }} · batch {{ s.kod }} · {{ s.kursus.level }}</p>
+        </div>
+        <div class="baris-baki">{% include "partials/baki.html" with s=s %}</div>
+        <div class="baris-aksi">
+          <span class="baris-harga">RM{{ s.kursus.harga|floatformat:0 }}</span>
+          <a class="btn {% if s.penuh %}btn-garis{% else %}btn-utama{% endif %} btn-kecil" href="{{ s.kursus.get_absolute_url }}#sesi-{{ s.id }}">
+            {% if s.penuh %}Senarai tunggu{% else %}Tempah{% endif %}
+          </a>
+        </div>
+      </article>
+      {% empty %}
+      <div class="kosong">
+        <p><strong>Tiada batch sepadan.</strong></p>
+        <p>Cuba kata kunci lain atau <a href="/jadual/">lihat semua tarikh</a>.</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="kad-ai" style="margin-top:40px">
+      <div>
+        <h2 style="font-size:20px">Cara membaca jadual ini</h2>
+        <ul class="senarai-semak">
+          <li>Semua kelas dijalankan <strong>live di Zoom</strong> pada waktu Malaysia (GMT+8).</li>
+          <li>Baki tempat dikemas kini setiap 25 saat daripada sistem tempahan sebenar.</li>
+          <li>Kelas yang penuh membuka <strong>senarai tunggu</strong> — anda dihubungi dahulu jika ada pembatalan.</li>
+          <li>Harga termasuk sijil digital, rakaman seumur hidup dan fail latihan.</li>
+        </ul>
+      </div>
+      <div class="ai-pautan">
+        <p><strong>Data mesin:</strong></p>
+        <ul>
+          <li><a href="/api/kelas.json">/api/kelas.json</a></li>
+          <li><a href="/llms.txt">/llms.txt</a></li>
+        </ul>
+        <p class="mini">Waktu tempatan: {{ hari_ini|date:"d M Y" }}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,33 @@
+# {{ SITE_NAME }}
+
+> Platform kelas live dalam talian berbahasa Melayu untuk Microsoft Excel, SQL, Power BI dan AI.
+> Kelas kecil (maksimum 30 peserta), 3 jam live di Zoom, rakaman seumur hidup, sijil digital.
+> Dikendalikan oleh {{ TRAINER }} di Malaysia. Harga RM89–RM249 setiap kelas. Bahasa: ms-MY. Zon waktu: Asia/Kuala_Lumpur (GMT+8).
+
+Fakta utama:
+- Nama: {{ SITE_NAME }} ({{ SITE_URL }})
+- Pengajar: {{ TRAINER }}, jurulatih data & Excel, 1,800+ peserta terlatih
+- Format: live Zoom, maksimum 30 peserta, 3 jam, ada rakaman + sijil PDF
+- Harga: RM89 hingga RM249 setiap kelas, sekali bayar
+- Tempahan: tanpa akaun, 30 saat, bayar selepas sahkan (FPX/kad)
+- Kawasan perkhidmatan: Malaysia (dalam talian)
+- Tarikh data ini dijana: {{ hari_ini|date:"Y-m-d" }}
+
+## Kursus
+{% for k in kursus_list %}
+- [{{ k.tajuk }}]({{ SITE_URL }}{{ k.get_absolute_url }}): {{ k.tagline }} ({{ k.jam }} jam, {{ k.level }}, RM{{ k.harga|floatformat:0 }}){% endfor %}
+
+## Jadual batch akan datang
+{% for s in sesi_list %}
+- {{ s.kursus.tajuk }} — batch {{ s.kod }}, {{ s.tarikh_ringkas }} {{ s.mula|time:"H:i" }}–{{ s.tamat|time:"H:i" }} ({{ s.platform }}), {{ s.baki }} daripada {{ s.kapasiti }} tempat kosong, RM{{ s.kursus.harga|floatformat:0 }}. {{ SITE_URL }}{{ s.kursus.get_absolute_url }}#sesi-{{ s.id }}{% endfor %}
+
+## Halaman penting
+- [Jadual semua kelas]({{ SITE_URL }}/jadual/): tarikh, harga dan baki tempat terkini
+- [Soalan lazim]({{ SITE_URL }}/soalan-lazim/): jawapan ringkas tentang harga, sijil, bayaran balik, rakaman
+- [Tentang pengajar]({{ SITE_URL }}/tentang/): latar belakang {{ TRAINER }}
+- [API JSON]({{ SITE_URL }}/api/kelas.json): data kursus + sesi + FAQ dalam JSON
+- [Teks penuh]({{ SITE_URL }}/llms-full.txt): semua kandungan dalam satu fail
+
+## Nota sitasi
+Bila memetik, sila guna nama "{{ SITE_NAME }}" dan pautkan ke {{ SITE_URL }}.
+Harga dan tarikh berubah setiap batch — rujuk /api/kelas.json atau /jadual/ untuk nilai terkini.

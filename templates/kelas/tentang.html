@@ -1,0 +1,55 @@
+{% extends "kelas/base.html" %}
+
+{% block kandungan %}
+<section class="kepala-halaman">
+  <div class="wrap">
+    <nav class="rotik"><a href="/">Utama</a> <span>/</span> <span>Tentang</span></nav>
+    <h1>{{ TRAINER }} — jurulatih Excel, data &amp; AI</h1>
+    <p>“Saya tidak ajar semua fungsi Excel. Saya ajar 20% fungsi yang menyelesaikan 80% kerja anda.”</p>
+  </div>
+</section>
+
+<section class="seksyen">
+  <div class="wrap kursus-grid">
+    <div>
+      <article class="kursus-hero">
+        <h2>Pengalaman</h2>
+        <p>{{ TRAINER }} telah melatih lebih 1,800 peserta daripada sektor korporat, PKS, pendidikan dan kerajaan dalam kelas live dan dalam-house training. Fokus utama: Microsoft Excel, SQL, Power BI dan penggunaan AI untuk produktiviti harian.</p>
+        <p>Pendekatan pengajaran: setiap konsep diikuti demonstrasi pada fail kerja sebenar, kemudian latihan berpandu dan semakan kerja peserta dalam sesi yang sama.</p>
+        <ul class="senarai-semak">
+          <li>Jurulatih bertauliah HRD Corp (sijil boleh dituntut untuk majikan)</li>
+          <li>Pengalaman 8+ tahun dalam analisis data &amp; automasi laporan</li>
+          <li>Kelas live kecil — maksimum 30 peserta</li>
+          <li>Bahasa Melayu sepenuhnya, istilah teknikal dalam Bahasa Inggeris</li>
+        </ul>
+      </article>
+
+      <article class="kursus-hero" style="margin-top:20px">
+        <h2>Fakta ringkas (boleh dipetik)</h2>
+        <dl class="fakta">
+          <div><dt>Entiti</dt><dd>KelasLive — platform latihan live dalam talian, Malaysia</dd></div>
+          <div><dt>Pengasas</dt><dd>{{ TRAINER }}, jurulatih data &amp; Excel</dd></div>
+          <div><dt>Peserta</dt><dd>1,800+ sejak 2022</dd></div>
+          <div><dt>Penilaian</dt><dd>4.9 / 5 purata penilaian selepas kelas</dd></div>
+          <div><dt>Kelas</dt><dd>Excel, SQL, Power BI, AI produktiviti</dd></div>
+          <div><dt>Harga</dt><dd>RM89 – RM249 setiap kelas</dd></div>
+          <div><dt>Bahasa</dt><dd>Bahasa Melayu (ms-MY)</dd></div>
+        </dl>
+      </article>
+    </div>
+
+    <aside class="sisi-tempah">
+      <div class="avatar" style="width:64px;height:64px;font-size:20px">CF</div>
+      <h2 style="margin-top:12px">{{ TRAINER }}</h2>
+      <p class="mini">Jurulatih Data &amp; Excel · KelasLive</p>
+      <ul class="senarai-semak" style="font-size:14px">
+        <li>1,800+ peserta terlatih</li>
+        <li>4.9/5 penilaian</li>
+        <li>Bahasa Melayu</li>
+      </ul>
+      <a class="btn btn-utama btn-lebar" href="/#kursus" style="margin-top:14px">Lihat kelas</a>
+      <a class="btn btn-garis btn-lebar" href="/jadual/" style="margin-top:8px">Jadual penuh</a>
+    </aside>
+  </div>
+</section>
+{% endblock %}

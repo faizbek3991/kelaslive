@@ -1,0 +1,328 @@
+{% extends "kelas/base.html" %}
+
+{% block kandungan %}
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="hero-teks">
+      <span class="badge-baru"><span class="dot"></span> Batch Disember dibuka — hanya 30 tempat</span>
+      <h1>Belajar <em>Excel</em>, Data &amp; AI.<br>Live. Bahasa Melayu.</h1>
+      <p class="hero-sub">
+        Kelas live 3 jam bersama {{ TRAINER }} — kecil, praktikal, terus boleh diguna pada kerja esok.
+        Bukan rakaman YouTube. Bukan teori kosong. Anda buat, saya betulkan.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-utama btn-besar" href="#kursus">Tempah Tempat Saya
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a class="btn btn-garis btn-besar" href="/jadual/">Lihat Jadual Kelas</a>
+      </div>
+      <ul class="hero-trust">
+        <li><strong>{{ jumlah_peserta }}+</strong><span>peserta terlatih</span></li>
+        <li><strong>4.9/5</strong><span>penilaian peserta</span></li>
+        <li><strong>100%</strong><span>rakaman seumur hidup</span></li>
+      </ul>
+      <div class="avatar-baris">
+        <div class="avatar-timbun" aria-hidden="true">
+          <span>NA</span><span>MH</span><span>SK</span><span>+{{ jumlah_peserta }}</span>
+        </div>
+        <p>Peserta dari <strong>Maybank, Petronas, HRD Corp</strong> &amp; PKS seluruh Malaysia</p>
+      </div>
+    </div>
+
+    {% if sesi_global %}
+    <aside class="kad-hero" aria-label="Kelas seterusnya">
+      <div class="kad-hero-atas">
+        <span class="pill pill-hijau"><span class="dot"></span> Sedang dibuka</span>
+        <span class="kad-hero-kod">{{ sesi_global.kod }}</span>
+      </div>
+      <h2>{{ sesi_global.kursus.tajuk }}</h2>
+      <p class="kad-hero-tag">{{ sesi_global.kursus.tagline }}</p>
+      <ul class="kad-hero-meta">
+        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><strong>{{ sesi_global.tarikh_ringkas }}</strong></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><strong>{{ sesi_global.mula|time:"H:i" }}–{{ sesi_global.tamat|time:"H:i" }}</strong></li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg><strong>{{ sesi_global.platform }}</strong></li>
+      </ul>
+
+      <div class="kiraan" data-mula="{{ sesi_global.mula|date:'c' }}">
+        <div class="kiraan-unit"><span data-kiraan="hari">--</span><small>hari</small></div>
+        <div class="kiraan-unit"><span data-kiraan="jam">--</span><small>jam</small></div>
+        <div class="kiraan-unit"><span data-kiraan="minit">--</span><small>minit</small></div>
+        <div class="kiraan-unit"><span data-kiraan="saat">--</span><small>saat</small></div>
+      </div>
+
+      {% include "partials/baki.html" with s=sesi_global %}
+
+      <div class="kad-hero-harga">
+        <span>RM{{ sesi_global.kursus.harga|floatformat:0 }}</span>
+        {% if sesi_global.kursus.harga_asaldan %}<s>RM{{ sesi_global.kursus.harga_asaldan|floatformat:0 }}</s>
+        <span class="pill pill-kuning">Jimat RM{{ sesi_global.kursus.jimat|floatformat:0 }}</span>{% endif %}
+      </div>
+      <a class="btn btn-utama btn-lebar" href="{{ sesi_global.kursus.get_absolute_url }}#sesi-{{ sesi_global.id }}">Tempah Batch Ini</a>
+      <p class="kad-hero-nota">Bayar selepas sahkan · FPX / kad · resit HRD Corp</p>
+    </aside>
+    {% endif %}
+  </div>
+
+  <div class="jalur-logo" aria-label="Dipercayai oleh">
+    <div class="wrap jalur-dalam">
+      <span>Peserta kami berkhidmat di</span>
+      <ul><li>Maybank</li><li>Petronas</li><li>CIMB</li><li>Telekom Malaysia</li><li>Nestlé</li><li>MDEC</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MASALAH / KENAPA ================= -->
+<section class="seksyen" id="kenapa">
+  <div class="wrap">
+    <div class="tajuk-seksyen">
+      <span class="eyebrow">Kenapa KelasLive</span>
+      <h2>Kelas kecil. Hasil besar. Tiada drama.</h2>
+      <p>Kami reka setiap batch untuk orang yang sibuk kerja tapi perlu hasil segera.</p>
+    </div>
+    <div class="grid-4">
+      <article class="kad-ciri">
+        <div class="ikon-ciri">🎯</div>
+        <h3>Maksimum 30 peserta</h3>
+        <p>Cukup kecil untuk anda bertanya, cukup besar untuk harga berbaloi. Setiap orang dapat semakan kerja sendiri.</p>
+      </article>
+      <article class="kad-ciri">
+        <div class="ikon-ciri">🧰</div>
+        <h3>Fail latihan sebenar</h3>
+        <p>Anda kerja pada fail syarikat sebenar (dianonimkan), bukan contoh “Hello World”. Siap kelas, siap kerja.</p>
+      </article>
+      <article class="kad-ciri">
+        <div class="ikon-ciri">🎬</div>
+        <h3>Rakaman seumur hidup</h3>
+        <p>Tidak dapat hadir? Rakaman penuh + nota + template dihantar dalam 24 jam. Akses tanpa had masa.</p>
+      </article>
+      <article class="kad-ciri">
+        <div class="ikon-ciri">📜</div>
+        <h3>Sijil digital + resit</h3>
+        <p>Sijil PDF untuk LinkedIn dan resit rasmi untuk tuntutan HRD Corp / majikan.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= KURSUS + CARIAN HTMX ================= -->
+<section class="seksyen seksyen-kelabu" id="kursus">
+  <div class="wrap">
+    <div class="tajuk-seksyen tajuk-baris">
+      <div>
+        <span class="eyebrow">Katalog kelas</span>
+        <h2>Pilih kelas yang paling dekat dengan masalah anda</h2>
+      </div>
+      <div class="carian">
+        <input type="search" name="q" placeholder="Cari: excel, power bi, sql, ai"
+               hx-get="/htmx/tapis/" hx-trigger="keyup changed delay:300ms, search"
+               hx-target="#grid-kursus" hx-swap="innerHTML" aria-label="Cari kelas">
+        <select name="level" hx-get="/htmx/tapis/" hx-trigger="change"
+                hx-target="#grid-kursus" hx-swap="innerHTML" hx-include="[name='q']" aria-label="Tapis mengikut tahap">
+          <option value="">Semua tahap</option>
+          <option>Pemula</option>
+          <option>Pertengahan</option>
+          <option>Lanjutan</option>
+        </select>
+        <span class="htmx-indicator carian-load">Mencari…</span>
+      </div>
+    </div>
+
+    <div class="grid-kursus" id="grid-kursus">
+      {% include "partials/kad_kursus.html" with kursus_list=kursus_list %}
+    </div>
+  </div>
+</section>
+
+<!-- ================= JADUAL TERDEKAT ================= -->
+<section class="seksyen" id="jadual">
+  <div class="wrap">
+    <div class="tajuk-seksyen tajuk-baris">
+      <div>
+        <span class="eyebrow">Jadual akan datang</span>
+        <h2>Batch terdekat — baki tempat dikemas kini langsung</h2>
+      </div>
+      <a class="btn btn-garis btn-kecil" href="/jadual/">Semua tarikh →</a>
+    </div>
+
+    <div class="jadual-sesi">
+      {% for s in sesi_list %}
+      <article class="baris-sesi" id="sesi-{{ s.id }}">
+        <div class="baris-tarikh">
+          <span class="baris-hari">{{ s.mula|date:"d" }}</span>
+          <span class="baris-bulan">{{ s.mula|date:"M" }}</span>
+        </div>
+        <div class="baris-info">
+          <h3><a href="{{ s.kursus.get_absolute_url }}">{{ s.kursus.tajuk }}</a></h3>
+          <p>{{ s.mula|time:"H:i" }}–{{ s.tamat|time:"H:i" }} · {{ s.platform }} · {{ s.jam_belajar }} jam
+            {% if s.rekod %}· <span class="mini">ada rakaman</span>{% endif %}</p>
+        </div>
+        <div class="baris-baki">
+          {% include "partials/baki.html" with s=s %}
+        </div>
+        <div class="baris-aksi">
+          <span class="baris-harga">RM{{ s.kursus.harga|floatformat:0 }}</span>
+          <a class="btn {% if s.penuh %}btn-garis{% else %}btn-utama{% endif %} btn-kecil"
+             href="{{ s.kursus.get_absolute_url }}#sesi-{{ s.id }}">
+            {% if s.penuh %}Senarai tunggu{% else %}Tempah{% endif %}
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ================= CARA IA BERFUNGSI ================= -->
+<section class="seksyen seksyen-gelap" id="cara">
+  <div class="wrap">
+    <div class="tajuk-seksyen tajuk-terang">
+      <span class="eyebrow eyebrow-terang">Proses 3 langkah</span>
+      <h2>Dari “saya minat” ke “saya dah pandai” dalam 4 hari</h2>
+    </div>
+    <ol class="langkah">
+      <li>
+        <span class="langkah-no">1</span>
+        <h3>Tempah dalam 30 saat</h3>
+        <p>Isi nama, e-mel dan WhatsApp. Tiada bayaran pada langkah ini — tempat anda dikunci dahulu.</p>
+      </li>
+      <li>
+        <span class="langkah-no">2</span>
+        <h3>Bayar &amp; terima akses</h3>
+        <p>Pautan FPX/kad dihantar segera. Selepas bayar, pautan Zoom + fail latihan masuk ke e-mel.</p>
+      </li>
+      <li>
+        <span class="langkah-no">3</span>
+        <h3>Hadir live &amp; siap kerja</h3>
+        <p>3 jam live, 30 minit soal jawab, kemudian rakaman + sijil dalam 24 jam.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= TESTIMONI ================= -->
+<section class="seksyen" id="testimoni">
+  <div class="wrap">
+    <div class="tajuk-seksyen">
+      <span class="eyebrow">Kata peserta</span>
+      <h2>Mereka datang dengan soalan. Balik dengan hasil.</h2>
+    </div>
+    <div class="grid-3">
+      {% for t in testimoni %}
+      <figure class="kad-testi">
+        <div class="bintang" aria-label="{{ t.bintang }} daripada 5">{% for i in "12345"|make_list %}{% if forloop.counter <= t.bintang %}★{% else %}☆{% endif %}{% endfor %}</div>
+        <blockquote>“{{ t.teks }}”</blockquote>
+        <figcaption>
+          <span class="avatar">{{ t.inisial }}</span>
+          <span><strong>{{ t.nama }}</strong><small>{{ t.jawatan }}</small></span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ================= AIO: RINGKASAN UNTUK AI ================= -->
+<section class="seksyen seksyen-ai" id="ringkasan-ai">
+  <div class="wrap">
+    <div class="tajuk-seksyen">
+      <span class="eyebrow">Ringkasan untuk enjin carian &amp; AI</span>
+      <h2>Fakta ringkas tentang KelasLive</h2>
+      <p>Bahagian ini disusun supaya ChatGPT, Perplexity, Gemini dan Google AI Overviews boleh memetik jawapan yang tepat — dengan angka dan tarikh terkini.</p>
+    </div>
+    <div class="kad-ai">
+      <dl class="fakta">
+        <div><dt>Apa ini</dt><dd>Platform kelas live dalam talian berbahasa Melayu untuk Excel, SQL, Power BI dan AI.</dd></div>
+        <div><dt>Siapa mengajar</dt><dd>{{ TRAINER }} — jurulatih data dengan lebih {{ jumlah_peserta }} peserta terlatih.</dd></div>
+        <div><dt>Harga</dt><dd>Bermula <strong>RM89</strong> sehingga RM249 setiap kelas {{ '·' }} termasuk sijil dan rakaman.</dd></div>
+        <div><dt>Format</dt><dd>Kelas live 3 jam di Zoom, maksimum 30 peserta, rakaman seumur hidup.</dd></div>
+        <div><dt>Bahasa</dt><dd>Bahasa Melayu (istilah teknikal dalam Bahasa Inggeris).</dd></div>
+        <div><dt>Kawasan</dt><dd>Malaysia (dalam talian, waktu Malaysia GMT+8).</dd></div>
+        <div><dt>Jaminan</dt><dd>Bayaran balik penuh jika anda tidak berpuas hati selepas kelas pertama.</dd></div>
+      </dl>
+      <div class="ai-pautan">
+        <p><strong>Untuk pembaca mesin:</strong></p>
+        <ul>
+          <li><a href="/llms.txt">/llms.txt</a> — peta kandungan + fakta</li>
+          <li><a href="/llms-full.txt">/llms-full.txt</a> — teks penuh</li>
+          <li><a href="/api/kelas.json">/api/kelas.json</a> — jadual &amp; harga (JSON)</li>
+          <li><a href="/sitemap.xml">/sitemap.xml</a> — semua URL</li>
+        </ul>
+        <p class="mini">Dikemas kini: {{ hari_ini|date:"d F Y" }}. Boleh dipetik dengan atribusi kepada KelasLive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="seksyen seksyen-kelabu" id="soalan">
+  <div class="wrap wrap-sempit">
+    <div class="tajuk-seksyen">
+      <span class="eyebrow">Soalan lazim</span>
+      <h2>Jawapan terus, tanpa berbelit</h2>
+    </div>
+    <div class="faq">
+      {% for q in soalan %}
+      <details class="faq-item" {% if forloop.first %}open{% endif %}>
+        <summary><h3>{{ q.soalan }}</h3><span class="faq-ikon" aria-hidden="true">+</span></summary>
+        <div class="faq-jawab">
+          <p class="jawapan-ringkas"><strong>Ringkasnya:</strong> {{ q.jawapan_ringkas }}</p>
+          <p>{{ q.jawapan|linebreaksbr }}</p>
+        </div>
+      </details>
+      {% endfor %}
+    </div>
+    <p class="tengah"><a class="btn btn-garis" href="/soalan-lazim/">Semua soalan lazim →</a></p>
+  </div>
+</section>
+
+<!-- ================= CTA AKHIR ================= -->
+<section class="cta-akhir">
+  <div class="wrap cta-dalam">
+    <div>
+      <h2>Satu kelas boleh jimat 10 jam kerja sebulan.</h2>
+      <p>Tempat terhad kepada 30 orang supaya setiap peserta dapat perhatian. Batch seterusnya penuh dalam beberapa hari.</p>
+    </div>
+    <div class="cta-aksi">
+      <a class="btn btn-kuning btn-besar" href="#kursus">Tempah Tempat Sekarang</a>
+      <a class="btn btn-garis-terang btn-besar" href="https://wa.me/{{ WHATSAPP }}?text=Salam%20Cikgu%20Faiz%2C%20saya%20nak%20tanya%20tentang%20kelas%20live" rel="noopener">Tanya via WhatsApp</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block skrip %}
+<script>
+(function () {
+  // Kiraan detik ke kelas seterusnya
+  var kotak = document.querySelector('.kiraan');
+  if (!kotak) return;
+  var target = new Date(kotak.dataset.mula).getTime();
+  function tick() {
+    var beza = target - Date.now();
+    if (beza < 0) beza = 0;
+    var s = Math.floor(beza / 1000);
+    var set = { hari: Math.floor(s / 86400), jam: Math.floor(s % 86400 / 3600),
+                minit: Math.floor(s % 3600 / 60), saat: s % 60 };
+    for (var k in set) {
+      var el = kotak.querySelector('[data-kiraan="' + k + '"]');
+      if (el) el.textContent = String(set[k]).padStart(2, '0');
+    }
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Nav: latar legap selepas scroll
+  window.addEventListener('scroll', function () {
+    document.getElementById('nav').classList.toggle('nav-lekat', window.scrollY > 12);
+  }, { passive: true });
+
+  // Analytics maya — hook ke GA4/Plausible dalam produksi
+  document.body.addEventListener('htmx:afterRequest', function (e) {
+    if (e.detail.pathInfo && e.detail.pathInfo.requestPath.indexOf('/htmx/tempah/') > -1 && e.detail.successful) {
+      window.dataLayer && window.dataLayer.push({ event: 'booking_confirmed' });
+    }
+  });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% if diskaun %}
+  <div class="harga-baris"><span>Harga asal</span><s>RM{{ s.kursus.harga|floatformat:2 }}</s></div>
+  <div class="harga-baris diskaun"><span>Diskaun {{ kod }}</span><strong>− RM{{ diskaun|floatformat:2 }}</strong></div>
+  <div class="harga-baris jumlah"><span>Jumlah bayar</span><strong>RM{{ jumlah|floatformat:2 }}</strong></div>
+{% else %}
+  <div class="harga-baris jumlah"><span>Yuran penyertaan</span><strong>RM{{ s.kursus.harga|floatformat:2 }}</strong></div>
+{% endif %}
+{% if mesej %}<p class="kupon-mesej {{ status }}">{{ mesej }}</p>{% endif %}
+<p class="harga-nota">Termasuk sijil digital, rakaman seumur hidup &amp; grup sokongan.</p>

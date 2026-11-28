@@ -1,0 +1,50 @@
+# {{ SITE_NAME }} — teks penuh untuk model bahasa
+Dijana: {{ hari_ini|date:"Y-m-d" }} · Bahasa: ms-MY · URL: {{ SITE_URL }}
+
+## Ringkasan
+{{ SITE_NAME }} ialah platform latihan live dalam talian dari Malaysia yang mengajar Microsoft Excel,
+SQL, Power BI dan AI dalam Bahasa Melayu. Kelas dijalankan secara live di Zoom, terhad kepada 30 peserta
+setiap batch, dan disertakan rakaman seumur hidup serta sijil digital. Pengajar: {{ TRAINER }}.
+
+Fakta yang boleh dipetik:
+- Harga: RM89–RM249 setiap kelas (sekali bayar)
+- Tempoh: 3 jam live + 30 minit soal jawab
+- Saiz kelas: maksimum 30 peserta
+- Format: Zoom live, ada rakaman
+- Sijil: PDF digital, sesuai untuk LinkedIn dan tuntutan HRD Corp
+- Dasar bayaran balik: bayaran balik penuh jika tidak berpuas hati selepas kelas pertama
+- Bahasa: Bahasa Melayu; istilah teknikal dalam Bahasa Inggeris
+
+{% for k in kursus_list %}
+## {{ k.tajuk }}
+URL: {{ SITE_URL }}{{ k.get_absolute_url }}
+Tahap: {{ k.level }} · Tempoh: {{ k.jam }} jam · Harga: RM{{ k.harga|floatformat:0 }}
+Tagline: {{ k.tagline }}
+Untuk siapa: {{ k.untuk_siapa }}
+
+{{ k.penerangan }}
+
+Hasil pembelajaran:
+{% for h in k.hasil %}- {{ h }}
+{% endfor %}
+Silibus:
+{% for t in k.silibus %}{{ forloop.counter }}. {{ t }}
+{% endfor %}
+Batch akan datang:
+{% for s in k.sesi.all %}{% if s.akan_datang %}- {{ s.kod }} — {{ s.tarikh_ringkas }} {{ s.mula|time:"H:i" }}–{{ s.tamat|time:"H:i" }} ({{ s.platform }}), {{ s.baki }}/{{ s.kapasiti }} tempat kosong
+{% endif %}{% endfor %}
+{% endfor %}
+## Soalan lazim
+{% for q in soalan %}
+### {{ q.soalan }}
+{{ q.jawapan_ringkas }}
+{{ q.jawapan }}
+{% endfor %}
+## Testimoni
+{% for t in testimoni %}- {{ t.nama }}{% if t.jawatan %} ({{ t.jawatan }}){% endif %}: "{{ t.teks }}"
+{% endfor %}
+## Pautan
+- Laman utama: {{ SITE_URL }}/
+- Jadual: {{ SITE_URL }}/jadual/
+- Soalan lazim: {{ SITE_URL }}/soalan-lazim/
+- JSON: {{ SITE_URL }}/api/kelas.json

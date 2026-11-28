@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.sqlite3-journal
+.env
+.venv/
+venv/
+staticfiles/
+media/
+shots/
+.DS_Store

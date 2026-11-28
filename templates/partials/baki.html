@@ -1,0 +1,15 @@
+<div class="baki" id="baki-{{ s.id }}"
+     hx-get="/htmx/baki/{{ s.id }}/" hx-trigger="every 25s" hx-swap="outerHTML">
+  {% if s.penuh %}
+    <div class="baki-baris"><span class="pill pill-merah">Penuh</span><span class="baki-teks">Senarai tunggu dibuka</span></div>
+    <div class="bar"><span style="width:100%;background:#ef4444"></span></div>
+  {% else %}
+    <div class="baki-baris">
+      <span class="baki-angka">{{ s.baki }}</span>
+      <span class="baki-teks">daripada {{ s.kapasiti }} tempat masih kosong</span>
+      {% if s.hampir_penuh %}<span class="pill pill-merah">Hampir penuh</span>{% endif %}
+    </div>
+    <div class="bar"><span style="width:{{ s.peratus_penuh }}%"></span></div>
+    <p class="baki-kecil">{% if s.hampir_penuh %}Batch ini biasanya penuh 3–4 hari sebelum tarikh.{% else %}{{ s.ditempah }} orang sudah menempah · kunci tempat anda dahulu.{% endif %}</p>
+  {% endif %}
+</div>

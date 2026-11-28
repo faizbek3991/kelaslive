@@ -1,0 +1,36 @@
+{% extends "kelas/base.html" %}
+
+{% block kandungan %}
+<section class="kepala-halaman">
+  <div class="wrap">
+    <nav class="rotik"><a href="/">Utama</a> <span>/</span> <span>Soalan Lazim</span></nav>
+    <h1>Soalan lazim tentang kelas live</h1>
+    <p>Setiap jawapan bermula dengan ringkasan satu ayat — supaya anda (dan enjin carian) dapat jawapan pantas tanpa membaca seluruh halaman.</p>
+  </div>
+</section>
+
+<section class="seksyen">
+  <div class="wrap wrap-sempit">
+    {% for nama, senarai in kategori.items %}
+    <h2 class="eyebrow" style="font-size:13px;letter-spacing:.14em">{{ nama }}</h2>
+    <div class="faq" style="margin-bottom:34px">
+      {% for q in senarai %}
+      <details class="faq-item" {% if forloop.parentloop.first and forloop.first %}open{% endif %}>
+        <summary><h3>{{ q.soalan }}</h3><span class="faq-ikon" aria-hidden="true">+</span></summary>
+        <div class="faq-jawab">
+          <p class="jawapan-ringkas"><strong>Ringkasnya:</strong> {{ q.jawapan_ringkas }}</p>
+          <p>{{ q.jawapan|linebreaksbr }}</p>
+        </div>
+      </details>
+      {% endfor %}
+    </div>
+    {% endfor %}
+
+    <div class="kursus-hero" style="text-align:center">
+      <h2>Masih ada soalan?</h2>
+      <p class="mini">Balas dalam masa bekerja (9 pagi – 6 petang, Isnin–Jumaat).</p>
+      <a class="btn btn-utama" href="https://wa.me/{{ WHATSAPP }}?text=Salam%2C%20saya%20ada%20soalan%20tentang%20kelas" rel="noopener">WhatsApp {{ TRAINER }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

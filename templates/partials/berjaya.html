@@ -1,0 +1,23 @@
+<div class="berjaya" id="borang-tempah">
+  <div class="berjaya-ikon">✓</div>
+  <h3>Tempat anda dikunci!</h3>
+  <p class="berjaya-sub">Terima kasih, <strong>{{ t.nama }}</strong>. Kami sudah hantar butiran ke <strong>{{ t.emel }}</strong>.</p>
+
+  <dl class="resit">
+    <div><dt>Rujukan</dt><dd><code>{{ t.rujukan }}</code></dd></div>
+    <div><dt>Kelas</dt><dd>{{ t.sesi.kursus.tajuk }}</dd></div>
+    <div><dt>Batch</dt><dd>{{ t.sesi.kod }}</dd></div>
+    <div><dt>Tarikh</dt><dd>{{ t.sesi.tarikh_ringkas }} · {{ t.sesi.mula|time:"H:i" }}–{{ t.sesi.tamat|time:"H:i" }}</dd></div>
+    <div><dt>Jumlah</dt><dd><strong>RM{{ t.jumlah|floatformat:2 }}</strong>{% if t.diskaun %} <span class="pill pill-hijau">Jimat RM{{ t.diskaun|floatformat:0 }}</span>{% endif %}</dd></div>
+  </dl>
+
+  <a class="btn btn-utama btn-lebar" href="/tempahan/{{ t.rujukan }}/">Lihat &amp; kongsi resit</a>
+  <p class="berjaya-kecil">Pautan Zoom dihantar 24 jam sebelum kelas. Ada soalan? WhatsApp kami terus.</p>
+</div>
+<div id="baki-{{ s.id }}" hx-swap-oob="true">
+  <div class="baki-baris">
+    <span class="baki-angka">{{ s.baki }}</span>
+    <span class="baki-teks">daripada {{ s.kapasiti }} tempat masih kosong</span>
+  </div>
+  <div class="bar"><span style="width:{{ s.peratus_penuh }}%"></span></div>
+</div>

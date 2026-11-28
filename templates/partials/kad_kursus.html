@@ -1,0 +1,39 @@
+{% for k in kursus_list %}
+<article class="kad-kursus" style="--warna:{{ k.warna }}">
+  <div class="kad-atas">
+    <span class="kad-emoji">{{ k.emoji }}</span>
+    <span class="pill pill-lembut">{{ k.level }}</span>
+  </div>
+  <h3><a href="{{ k.get_absolute_url }}">{{ k.tajuk }}</a></h3>
+  <p class="kad-tagline">{{ k.tagline }}</p>
+  <ul class="kad-senarai">
+    {% for h in k.hasil|slice:":3" %}<li>{{ h }}</li>{% endfor %}
+  </ul>
+  <div class="kad-meta">
+    <span>⏱ {{ k.jam }} jam live</span>
+    <span>👥 Maks 30</span>
+    {% if k.sesi_seterusnya %}<span>📅 {{ k.sesi_seterusnya.tarikh_ringkas }}</span>{% endif %}
+  </div>
+  <div class="kad-bawah">
+    <div class="harga">
+      <strong>RM{{ k.harga|floatformat:0 }}</strong>
+      {% if k.harga_asaldan %}<s>RM{{ k.harga_asaldan|floatformat:0 }}</s>{% endif %}
+    </div>
+    {% if k.sesi_seterusnya %}
+      <a class="btn btn-utama btn-kecil" href="{{ k.get_absolute_url }}#sesi-{{ k.sesi_seterusnya.id }}">
+        {% if k.sesi_seterusnya.penuh %}Senarai Tunggu{% else %}Tempah Sekarang{% endif %}
+      </a>
+    {% else %}
+      <a class="btn btn-garis btn-kecil" href="{{ k.get_absolute_url }}">Lihat butiran</a>
+    {% endif %}
+  </div>
+  {% if k.sesi_seterusnya and k.sesi_seterusnya.hampir_penuh %}
+    <p class="kad-urgency">🔥 Tinggal {{ k.sesi_seterusnya.baki }} tempat untuk batch {{ k.sesi_seterusnya.kod }}</p>
+  {% endif %}
+</article>
+{% empty %}
+<div class="kosong">
+  <p><strong>Tiada kelas sepadan.</strong></p>
+  <p>Cuba kata kunci lain, atau <a href="/jadual/">lihat semua jadual kelas</a>.</p>
+</div>
+{% endfor %}

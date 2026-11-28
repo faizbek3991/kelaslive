@@ -1,0 +1,130 @@
+{% extends "kelas/base.html" %}
+
+{% block kandungan %}
+<section class="kepala-halaman kepala-kursus">
+  <div class="wrap">
+    <nav class="rotik" aria-label="Jejak navigasi">
+      <a href="/">Utama</a> <span>/</span> <a href="/#kursus">Kursus</a> <span>/</span> <span>{{ kursus.tajuk }}</span>
+    </nav>
+    <span class="pill pill-hijau"><span class="dot"></span> {{ kursus.sesi_akan_datang|length }} batch akan datang</span>
+    <h1>{{ kursus.tajuk }}</h1>
+    <p>{{ kursus.tagline }}</p>
+    <div class="hero-trust" style="border-top:none;padding-bottom:0">
+      <li style="list-style:none"><strong>{{ kursus.jam }} jam</strong><span>live + rakaman</span></li>
+      <li style="list-style:none"><strong>Maks 30</strong><span>peserta setiap batch</span></li>
+      <li style="list-style:none"><strong>RM{{ kursus.harga|floatformat:0 }}</strong><span>yuran sekali bayar</span></li>
+    </div>
+  </div>
+</section>
+
+<section class="seksyen seksyen-kursus">
+  <div class="wrap kursus-grid">
+    <div>
+      <article class="kursus-hero">
+        <h2>Tentang kelas ini</h2>
+        <p>{{ kursus.penerangan|linebreaksbr }}</p>
+        {% if kursus.untuk_siapa %}
+          <p><strong>Siapa patut hadir:</strong> {{ kursus.untuk_siapa }}</p>
+        {% endif %}
+      </article>
+
+      <article class="kursus-hero" style="margin-top:20px">
+        <h2>Apa yang anda akan dapat</h2>
+        <ul class="senarai-semak">
+          {% for h in kursus.hasil %}<li>{{ h }}</li>{% endfor %}
+          <li>Sijil penyertaan digital (PDF) untuk LinkedIn &amp; HRD Corp</li>
+          <li>Rakaman penuh kelas + fail latihan untuk akses seumur hidup</li>
+          <li>Grup sokongan WhatsApp selepas kelas</li>
+        </ul>
+      </article>
+
+      <article class="kursus-hero" style="margin-top:20px">
+        <h2>Silibus / Agenda</h2>
+        <ol class="silibus">
+          {% for topik in kursus.silibus %}<li>{{ topik }}</li>{% endfor %}
+        </ol>
+      </article>
+
+      <h2 style="margin-top:44px">Pilih batch anda</h2>
+      <p class="mini">Baki tempat dikemas kini langsung. Klik “Tempah” untuk mengisi borang di sebelah.</p>
+
+      {% for s in sesi_list %}
+      <div class="sesi-kad" id="sesi-{{ s.id }}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap">
+          <div>
+            <h3>{{ s.tarikh_ringkas }} · {{ s.mula|time:"H:i" }}–{{ s.tamat|time:"H:i" }}</h3>
+            <p class="mini">Batch {{ s.kod }} · {{ s.platform }} · {{ s.tenaga_pengajar }}
+              {% if s.rekod %}· rakaman disertakan{% endif %}</p>
+          </div>
+          {% if s.penuh %}<span class="pill pill-merah">Penuh</span>
+          {% elif s.hampir_penuh %}<span class="pill pill-kuning">Tinggal {{ s.baki }} tempat</span>
+          {% else %}<span class="pill pill-hijau">{{ s.baki }} tempat kosong</span>{% endif %}
+        </div>
+
+        {% include "partials/baki.html" with s=s %}
+
+        {% if s.penuh %}
+          <form hx-post="/htmx/tunggu/{{ s.id }}/" hx-target="#tunggu-{{ s.id }}" hx-swap="innerHTML"
+                style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+            {% csrf_token %}
+            <input name="nama" placeholder="Nama anda" required
+                   style="flex:1;min-width:130px;padding:10px 12px;border:1.5px solid #e6e9f2;border-radius:10px;font-family:inherit">
+            <input name="emel" type="email" placeholder="E-mel" required
+                   style="flex:1;min-width:150px;padding:10px 12px;border:1.5px solid #e6e9f2;border-radius:10px;font-family:inherit">
+            <button class="btn btn-garis btn-kecil" type="submit">Masuk senarai tunggu</button>
+          </form>
+          <div id="tunggu-{{ s.id }}"></div>
+        {% else %}
+          <button class="btn btn-utama btn-kecil" style="margin-top:6px"
+                  hx-get="/htmx/borang/{{ s.id }}/" hx-target="#sisi-borang" hx-swap="innerHTML"
+                  onclick="document.getElementById('tempah').scrollIntoView({behavior:'smooth',block:'center'})">
+            Tempah batch ini →
+          </button>
+        {% endif %}
+      </div>
+      {% empty %}
+        <div class="kosong"><p><strong>Belum ada batch baru diumumkan.</strong></p>
+        <p>Langgan di bawah — anda akan dimaklumkan dahulu.</p></div>
+      {% endfor %}
+
+      <div class="kursus-hero" style="margin-top:28px">
+        <h2>Soalan lazim untuk kelas ini</h2>
+        <div class="faq">
+          {% for q in soalan %}
+          <details class="faq-item">
+            <summary><h3>{{ q.soalan }}</h3><span class="faq-ikon" aria-hidden="true">+</span></summary>
+            <div class="faq-jawab">
+              <p class="jawapan-ringkas"><strong>Ringkasnya:</strong> {{ q.jawapan_ringkas }}</p>
+              <p>{{ q.jawapan|linebreaksbr }}</p>
+            </div>
+          </details>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <aside class="sisi-tempah" id="tempah" aria-label="Borang tempahan">
+      <h2>Tempah tempat anda</h2>
+      <p class="mini" style="margin-bottom:14px">Isi maklumat — kami kunci tempat anda dahulu, bayar kemudian.</p>
+      <div id="sisi-borang">
+        {% if sesi_list %}
+          {% include "partials/borang_tempah.html" with s=sesi_list.0 %}
+        {% endif %}
+      </div>
+      <div class="trust-kecil" style="margin-top:14px;flex-wrap:wrap;color:#5b6579">
+        <span>✅ Bayaran balik 100%</span><span>🔒 Data dilindungi (PDPA)</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% if sesi_list %}
+<div class="bar-cta-mudah" role="region" aria-label="Tempah pantas">
+  <div>
+    <strong>RM{{ kursus.harga|floatformat:0 }}</strong>
+    <small>{{ sesi_list.0.baki }} tempat lagi</small>
+  </div>
+  <a class="btn btn-utama btn-kecil" href="#tempah">Tempah Sekarang</a>
+</div>
+{% endif %}
+{% endblock %}

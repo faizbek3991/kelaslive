@@ -1,0 +1,114 @@
+{% load static kelas_extras %}<!DOCTYPE html>
+<html lang="ms-MY">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block tajuk %}{{ meta.tajuk }}{% endblock %}</title>
+<meta name="description" content="{{ meta.huraian }}">
+<link rel="canonical" href="{{ meta.url }}">
+{% if meta.noindex %}<meta name="robots" content="noindex,follow">{% else %}<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">{% endif %}
+<meta name="author" content="{{ TRAINER }}">
+<meta name="language" content="Malay">
+<meta name="geo.region" content="MY">
+<meta name="theme-color" content="#0B1220">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ SITE_NAME }}">
+<meta property="og:locale" content="ms_MY">
+<meta property="og:title" content="{{ meta.tajuk }}">
+<meta property="og:description" content="{{ meta.huraian }}">
+<meta property="og:url" content="{{ meta.url }}">
+<meta property="og:image" content="{{ meta.imej }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<!-- Twitter/X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ meta.tajuk }}">
+<meta name="twitter:description" content="{{ meta.huraian }}">
+<meta name="twitter:image" content="{{ meta.imej }}">
+
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Ringkasan untuk model AI">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%235B5BF7'/><text x='50' y='70' font-size='56' text-anchor='middle' fill='%23C7F464' font-family='sans-serif' font-weight='bold'>K</text></svg>">
+{% if jsonld %}<script type="application/ld+json">{{ jsonld|jsonld }}</script>{% endif %}
+{% block kepala %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#kandungan">Langkau ke kandungan</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-dalam">
+    <a class="jenama" href="/" aria-label="{{ SITE_NAME }} — laman utama">
+      <span class="jenama-ikon">K</span>
+      <span class="jenama-teks">{{ SITE_NAME }}<small>kelas live · Bahasa Melayu</small></span>
+    </a>
+    <nav class="nav-pautan" aria-label="Navigasi utama">
+      <a href="/#kursus">Kelas</a>
+      <a href="/jadual/">Jadual</a>
+      <a href="/soalan-lazim/">Soalan Lazim</a>
+      <a href="/tentang/">Tentang</a>
+    </nav>
+    <a class="btn btn-kecil btn-utama nav-cta" href="/#kursus">Tempah Tempat
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+    </a>
+    <button class="nav-toggle" aria-label="Buka menu" onclick="document.body.classList.toggle('menu-buka')">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="kandungan">
+{% block kandungan %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="jenama jenama-terang" href="/"><span class="jenama-ikon">K</span><span class="jenama-teks">{{ SITE_NAME }}</span></a>
+        <p class="footer-nota">Kelas live kecil (maks 30 peserta) untuk Excel, data dan AI — diajar sepenuhnya dalam Bahasa Melayu oleh {{ TRAINER }}.</p>
+        <div class="trust-kecil">
+          <span>🇲🇾 Dibina di Malaysia</span><span>🔒 Bayaran selamat</span>
+        </div>
+      </div>
+      <div>
+        <h3>Kelas</h3>
+        <ul>
+          <li><a href="/jadual/">Jadual penuh</a></li>
+          <li><a href="/#kursus">Semua kursus</a></li>
+          <li><a href="/soalan-lazim/">Soalan lazim</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Syarikat</h3>
+        <ul>
+          <li><a href="/tentang/">Tentang {{ TRAINER }}</a></li>
+          <li><a href="/llms.txt">llms.txt (untuk AI)</a></li>
+          <li><a href="/api/kelas.json">API jadual (JSON)</a></li>
+          <li><a href="/sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Dapatkan batch baru</h3>
+        <form class="langgan" hx-post="/htmx/langgan/" hx-target="#langgan-hasil" hx-swap="innerHTML">
+          {% csrf_token %}
+          <input type="email" name="emel" placeholder="emel@anda.com" required aria-label="E-mel">
+          <button class="btn btn-utama" type="submit">Hantar</button>
+        </form>
+        <div id="langgan-hasil" class="langgan-hasil"></div>
+        <p class="footer-nota kecil">Tiada spam. 1 e-mel setiap batch baru.</p>
+      </div>
+    </div>
+    <div class="footer-bawah">
+      <span>© {% now "Y" %} {{ SITE_NAME }}. Hak cipta terpelihara.</span>
+      <span>Terakhir dikemas kini: {{ hari_ini|date:"d M Y" }} · <a href="/llms.txt">Ringkasan AI</a></span>
+    </div>
+  </div>
+</footer>
+
+<script src="{% static 'vendor/htmx.min.js' %}" defer></script>
+{% block skrip %}{% endblock %}
+</body>
+</html>

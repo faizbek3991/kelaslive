@@ -1,0 +1,50 @@
+<form class="borang" id="borang-tempah"
+      hx-post="/htmx/tempah/{{ s.id }}/" hx-target="#borang-tempah" hx-swap="outerHTML"
+      hx-disabled-elt="button[type=submit]" novalidate>
+  {% csrf_token %}
+  {% if gagal %}<div class="amaran">{% if ralat.penuh %}{{ ralat.penuh }}{% else %}Sila betulkan ruangan yang bertanda merah.{% endif %}</div>{% endif %}
+
+  <div class="medan {% if ralat.nama %}medan-ralat{% endif %}">
+    <label for="nama-{{ s.id }}">Nama penuh <span class="wajib">*</span></label>
+    <input id="nama-{{ s.id }}" name="nama" type="text" autocomplete="name" placeholder="cth. Nurul Aisyah" value="{{ nilai.nama|default:'' }}" required>
+    {% if ralat.nama %}<small class="ralat-teks">{{ ralat.nama }}</small>{% endif %}
+  </div>
+
+  <div class="medan {% if ralat.emel %}medan-ralat{% endif %}">
+    <label for="emel-{{ s.id }}">E-mel <span class="wajib">*</span></label>
+    <input id="emel-{{ s.id }}" name="emel" type="email" autocomplete="email" placeholder="anda@emel.com" value="{{ nilai.emel|default:'' }}" required>
+    {% if ralat.emel %}<small class="ralat-teks">{{ ralat.emel }}</small>{% endif %}
+  </div>
+
+  <div class="medan {% if ralat.telefon %}medan-ralat{% endif %}">
+    <label for="tel-{{ s.id }}">Nombor WhatsApp <span class="wajib">*</span></label>
+    <input id="tel-{{ s.id }}" name="telefon" type="tel" autocomplete="tel" placeholder="012-345 6789" value="{{ nilai.telefon|default:'' }}" required>
+    {% if ralat.telefon %}<small class="ralat-teks">{{ ralat.telefon }}</small>{% endif %}
+  </div>
+
+  <div class="medan">
+    <label for="kerja-{{ s.id }}">Pekerjaan <span class="pilihan">(pilihan)</span></label>
+    <input id="kerja-{{ s.id }}" name="pekerjaan" type="text" placeholder="cth. Eksekutif HR" value="{{ nilai.pekerjaan|default:'' }}">
+  </div>
+
+  <details class="kupon-toggle" {% if nilai.kupon %}open{% endif %}>
+    <summary>Ada kod kupon?</summary>
+    <div class="medan">
+      <label for="kupon-{{ s.id }}">Kod kupon</label>
+      <input id="kupon-{{ s.id }}" name="kupon" type="text" placeholder="JIMAT10"
+             value="{{ nilai.kupon|default:'' }}"
+             hx-get="/htmx/kupon/{{ s.id }}/" hx-trigger="keyup changed delay:400ms" hx-target="#kotak-harga" hx-include="this" hx-swap="innerHTML">
+      <small class="mini">Diskaun dikira automatik.</small>
+    </div>
+  </details>
+
+  <div class="kotak-harga" id="kotak-harga">
+    {% include "partials/harga_kupon.html" with s=s diskaun=0 jumlah=s.kursus.harga %}
+  </div>
+
+  <button class="btn btn-utama btn-lebar" type="submit">
+    <span class="htmx-hide">Sahkan Tempahan Saya</span>
+    <span class="htmx-show">Memproses…</span>
+  </button>
+  <p class="borang-nota">🔒 Tiada bayaran sekarang · pautan FPX/kad dihantar ke e-mel · dengan menempah anda bersetuju dengan Terma &amp; Notis Privasi (PDPA).</p>
+</form>
