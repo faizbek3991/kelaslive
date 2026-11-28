@@ -9,11 +9,25 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
 # Mod demo: benarkan borang HTMX berfungsi melalui proksi pratonton yang membuang cookie.
 # Set DEMO_MODE=0 dalam produksi supaya perlindungan CSRF penuh diaktifkan.
 DEMO_MODE = os.environ.get("DEMO_MODE", "1") == "1"
-ALLOWED_HOSTS = ["*"]
+# Hos yang dibenarkan: senarai dipisah koma, cth. "kelaslive.pythonanywhere.com,127.0.0.1".
+_ALLOWED = [h.strip() for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h.strip()]
+ALLOWED_HOSTS = _ALLOWED or ["*"]
+
+# Domain awam (untuk CSRF, pautan canonical, OG, JSON-LD). SITE_URL di bawah.
+SITE_URL = os.environ.get("SITE_URL", "https://kelaslive.example.com").rstrip("/")
 
 CSRF_TRUSTED_ORIGINS = [
     o for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o
-] + ["https://*.boxcompute.ai", "https://*.boxcompute.cloud"]
+] + [SITE_URL, "https://*.boxcompute.ai", "https://*.boxcompute.cloud"]
+
+if not DEBUG:
+    # PythonAnywhere / Render / Nginx menghantar header ini selepas TLS ditamatkan.
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    CSRF_COOKIE_SECURE = True
+    SESSION_COOKIE_SECURE = True
+# Pilihan produksi: SECURE_SSL_REDIRECT=1 (HTTP → HTTPS) dan SECURE_HSTS_SECONDS=31536000.
+SECURE_SSL_REDIRECT = os.environ.get("SECURE_SSL_REDIRECT", "0") == "1"
+SECURE_HSTS_SECONDS = int(os.environ.get("SECURE_HSTS_SECONDS", "0"))
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -89,7 +103,6 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
-SITE_URL = os.environ.get("SITE_URL", "https://kelaslive.example.com").rstrip("/")
-SITE_NAME = "KelasLive"
-TRAINER_NAME = "Cikgu Faiz"
-WHATSAPP = "60123456789"
+SITE_NAME = os.environ.get("SITE_NAME", "KelasLive")
+TRAINER_NAME = os.environ.get("TRAINER_NAME", "Cikgu Faiz")
+WHATSAPP = os.environ.get("WHATSAPP", "60123456789")

@@ -6,7 +6,6 @@
 ![Django](https://img.shields.io/badge/Django-5.2-092E20?logo=django&logoColor=white)
 ![HTMX](https://img.shields.io/badge/HTMX-2.0-36C?logo=htmx&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite&logoColor=white)
-![Ujian](https://github.com/faizbek3991/kelaslive/actions/workflows/tests.yml/badge.svg)
 ![Tests](https://img.shields.io/badge/tests-10%20lulus-2ea043)
 ![Lesen](https://img.shields.io/badge/lesen-MIT-blue)
 
@@ -66,10 +65,6 @@ Buka <http://127.0.0.1:8000> — siap.
 ```bash
 python manage.py test kelas    # 10 ujian, ~0.15s
 ```
-
-Setiap push menjalankan ujian yang sama pada Python 3.11, 3.12 dan 3.13 melalui GitHub Actions
-(`.github/workflows/tests.yml`) — termasuk langkah memadam `db.sqlite3`, `migrate` dan `seed`,
-supaya "fresh clone" sentiasa terbukti berfungsi.
 
 > **Nota data demo:** tarikh sesi dalam `seed.py` dikira **relatif kepada hari ini** (`timezone.now() + n hari`), jadi projek ini tak akan "basi" walaupun anda clone setahun kemudian.
 
@@ -338,7 +333,7 @@ Cara terbaik belajar ialah mengubah kod yang sudah berjalan. Cuba ini mengikut u
 
 Projek ini satu-satunya keperluan: Python dan pangkalan data. Tiada build step.
 
-- **PythonAnywhere (percuma):** muat naik, `pip install --user -r requirements.txt`, set `WSGI` file, `DEBUG=0`, `ALLOWED_HOSTS`.
+- **PythonAnywhere (percuma):** panduan langkah demi langkah — **[DEPLOY-PYTHONANYWHERE.md](DEPLOY-PYTHONANYWHERE.md)** (10 minit, tiada SSH, fail WSGI siap dalam `deploy/pythonanywhere/`).
 - **Render / Railway:** `gunicorn kelaslive.wsgi`, tambah `whitenoise` (sudah dipasang) untuk fail statik.
 - **VPS + Nginx:** `collectstatic` → `gunicorn` → Nginx.
 
